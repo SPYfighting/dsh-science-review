@@ -1,13 +1,13 @@
 # DSH Science Review · 回答审查
 
-在 DeepSeek Harness 的回答下方显示独立审查报告。审查员把回答中的主张与用户任务、工具执行记录和交付证据逐项对照。发现会同时列出回答原文、证据原文、来源、理由和修正建议。适用于 DSH Web，已适配 `0.2.2-rc.5` 和 `0.2.3-alpha.2`。
+在 DeepSeek Harness 的回答下方显示独立审查报告。审查员把回答中的主张与用户任务、工具执行记录和交付证据逐项对照。发现会同时列出回答原文、证据原文、来源、理由和修正建议。适用于 DSH Web，已适配 `0.2.2-rc.5`、`0.2.3-alpha.2` 和 `0.2.3-alpha.3`。
 
 ## 安装
 
 ### 从 DSH 插件页安装（推荐）
 
 1. 在 DSH Desktop 或 Web 打开侧栏 **插件 → 添加插件**。
-2. 输入 `dsh-science-review@0.4.0`，确认来源是 npm，点击 **安装**，完成后选择 **立即启用**。桌面版通过这个入口安装到当前桌面环境。
+2. 输入 `dsh-science-review@0.4.1`，确认来源是 npm，点击 **安装**，完成后选择 **立即启用**。桌面版通过这个入口安装到当前桌面环境。
 3. 打开 **设置 → 回答审查**，看到模型选择和核查预设即表示插件已加载。
 
 升级可在同一插件管理器中添加上述版本。已有会话和报告可继续查看，发现问题后的默认处理方式为手动启动。插件包内含编译好的网页界面。[DSH 官方插件管理说明](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/packages/client/ui-plugin-manager/README.zh.md)
@@ -17,12 +17,12 @@
 在启动 Web 的同一套 DSH 环境中运行以下命令，再重新启动 Web。使用自定义 profile（保存插件和设置的独立环境）时，把 `web` 换成实际名称。
 
 ```sh
-dsh plugin --profile web add dsh-science-review@0.4.0
+dsh plugin --profile web add dsh-science-review@latest
 ```
 
 ### 从 GitHub 安装包或索引安装
 
-- **安装包文件**。从 [GitHub Release](https://github.com/SPYfighting/dsh-science-review/releases/tag/v0.4.0) 下载 `dsh-science-review-0.4.0.tgz`。在文件所在目录运行 `dsh plugin --profile web add ./dsh-science-review-0.4.0.tgz`，然后重启 Web。
+- **安装包文件**。从 [GitHub Release](https://github.com/SPYfighting/dsh-science-review/releases/tag/v0.4.1) 下载 `dsh-science-review-0.4.1.tgz`。在文件所在目录运行 `dsh plugin --profile web add ./dsh-science-review-0.4.1.tgz`，然后重启 Web。
 - **插件发现页**。在 **插件 → 实验性插件** 启用 **自定义插件索引**，打开 **发现 → 管理索引源 → 添加索引源**，粘贴下面的地址。搜索“回答审查”，核对版本后安装。[DSH 官方索引说明](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/docs/user/guide/plugin-market.zh.md)
 
 ```text
@@ -100,7 +100,7 @@ npm run dsh -- web
 
 ```sh
 npm pack
-dsh plugin --profile web add "$PWD/dsh-science-review-0.4.0.tgz"
+dsh plugin --profile web add "$PWD/dsh-science-review-0.4.1.tgz"
 ```
 
 单元测试和真实宿主集成测试可分别运行。后者将插件安装到临时 DSH 配置，使用本机模拟模型制造样本量矛盾，验证手动请求、自动触发、原文定位、下一轮反馈和重启恢复，无需模型密钥。
